@@ -1,21 +1,25 @@
-![PI-POD: PEMFC temperature reconstruction, Python code, runnable datasets, and Windows application](assets/pi-pod-overview.png)
+![PI-POD Fuel Cell Temperature Explorer: see how heat spreads through a fuel cell](assets/fuel-cell-overview.png)
 
-# PI-POD Temperature Reconstruction
+# PI-POD | Fuel Cell Temperature Explorer
 
-PI-POD reconstructs in-plane temperature fields from operating conditions, current histories, and regional initial temperatures. Includes POD regression, MLP, DeepONet, and operator-inference models.
+Fuel cells produce electricity and also release heat. This project helps you see where a fuel cell gets warmer and how its temperature changes over time.
 
-## Downloads
+Open the Windows app, choose a load setting, and explore the estimated temperature across a fuel cell plate. You can rotate the 3D view, watch the temperature change, and export images or temperature data.
 
-The [v1.0.0 release](https://github.com/yaliangpan/PI-POD/releases/tag/v1.0.0) provides the standalone Windows application, [Python source](https://github.com/yaliangpan/PI-POD/releases/download/v1.0.0/PI-POD-code.zip), and [dataset](https://github.com/yaliangpan/PI-POD/releases/download/v1.0.0/PI-POD-data.zip).
+## Try the app
 
-The Windows application runs on Windows 10/11 x64 with .NET Framework 4.6.2 or later and Microsoft Edge WebView2 Runtime. Download the executable and open it directly. Python and COMSOL are not required. Third-party notices are available in About.
+**[Download the Windows app](https://github.com/yaliangpan/PI-POD/releases/download/v1.0.0/PEMFC.exe)** and open `PEMFC.exe`. Choose a standard, high-load, or low-load setting to get started. You can then adjust the settings and compare three flow-channel designs.
 
-## Quick start
+No coding is needed. The app requires Windows 10/11 x64, .NET Framework 4.6.2 or later, and Microsoft Edge WebView2 Runtime. Python and COMSOL are not required. Third-party notices are available in About.
+
+## Run the Python example
+
+The Python code and sample data are also available if you want to run the temperature model yourself.
 
 Python 3.13; dependencies are listed in `requirements.txt`.
 
-1. Extract `PI-POD-code.zip` into a folder.
-2. Extract `PI-POD-data.zip` into the same folder so that `run.py` and `data/` are side by side.
+1. Download and extract [PI-POD-code.zip](https://github.com/yaliangpan/PI-POD/releases/download/v1.0.0/PI-POD-code.zip) into a folder.
+2. Download and extract [PI-POD-data.zip](https://github.com/yaliangpan/PI-POD/releases/download/v1.0.0/PI-POD-data.zip) into the same folder so that `run.py` and `data/` are side by side.
 3. Run:
 
 ```bash
@@ -23,9 +27,16 @@ python -m pip install -r requirements.txt
 python run.py
 ```
 
-The default command trains PI-POD on 202 cases and evaluates nine interpolation cases. Outputs in `results/example/`: `metrics.json`, `temperature.npz`, and `temperature_30s.csv`. The field files contain the first evaluated case.
+This runs a training and prediction example using the included data. Results are saved in `results/example/`, including temperature data and a file summarizing prediction errors.
 
-## Commands
+<details>
+<summary>Technical details: evaluation commands and data formats</summary>
+
+## Evaluation commands
+
+PI-POD estimates temperature fields from operating conditions, current histories, and regional initial temperatures. The code also includes POD regression, MLP, DeepONet, and operator-inference models.
+
+The default example trains PI-POD on 202 cases and evaluates nine interpolation cases. Outputs: `metrics.json`, `temperature.npz`, and `temperature_30s.csv`. The field files contain the first evaluated case.
 
 | Task | Command |
 |---|---|
@@ -53,3 +64,5 @@ Use `--data PATH` for a separate dataset location and `--output PATH` for result
 | `voltage.txt`, `coolant.csv` | Voltage [V] and inlet/outlet coolant temperatures [degC] with time in seconds |
 
 Geometry codes: A = serpentine, B = parallel, E = wavy. Relative error is computed against temperature rise above the inlet, excluding the initial frame. No COMSOL installation or pretrained weights are required.
+
+</details>
