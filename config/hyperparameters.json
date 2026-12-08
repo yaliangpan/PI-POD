@@ -1,0 +1,11 @@
+{
+  "POD-RBF": {
+    "kernel": "linear",
+    "smoothing": 0.1,
+    "epsilon": 1.0
+  },
+  "POD-ANN": {
+    "h": 64,
+    "wd": 0.001
+  }
+}
