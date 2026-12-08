@@ -1,3 +1,5 @@
+![PI-POD: PEMFC temperature reconstruction, Python code, runnable datasets, and Windows application](assets/pi-pod-overview.png)
+
 # PI-POD Temperature Reconstruction
 
 PI-POD reconstructs in-plane temperature fields from operating conditions, current histories, and regional initial temperatures. Includes POD regression, MLP, DeepONet, and operator-inference models.
